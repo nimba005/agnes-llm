@@ -1,4 +1,8 @@
-const withBundleAnalyzer = require('@next/bundle-analyzer')({
-  enabled: process.env.ANALYZE === 'true',
-})
-module.exports = withBundleAnalyzer({})
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+  experimental: {
+    serverComponentsExternalPackages: ["jsdom", "@mozilla/readability", "pdf-parse", "mammoth"],
+  },
+};
+
+module.exports = nextConfig;
